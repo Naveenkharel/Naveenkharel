@@ -1,86 +1,75 @@
+/* Shared portfolio typography */
 .custom-font {
-   font-family: 'Bai Jamjuree', sans-serif;
-  font-size:1.2rem;
+  font-family: 'Bai Jamjuree', sans-serif;
+  font-size: 1.1rem;
 }
 
 .navbar {
-  background-color: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 15px 0;
   width: 100%;
+  padding: 15px 0;
+  background: rgba(11, 18, 32, 0.72) !important;
+  border: none !important;
+  box-shadow: 0 1px 0 rgba(148, 163, 184, 0.10) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
-/* Glowing nav item */
+/* Quiet, readable navigation */
 .nav-custom {
   position: relative;
   display: inline-block;
-  padding: 10px 20px; /* Increased padding */
-  color: #ffffff !important;
+  padding: 10px 18px;
+  color: #cbd5e1 !important;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
+  font-size: 0.95rem;
   cursor: pointer;
-  border-radius: 8px;
-  transition: color 0.3s ease, text-shadow 0.3s ease, box-shadow 0.3s ease;
-  text-shadow: 0 0 3px rgba(0, 255, 255, 0.1);
-  font-size: 1.1rem; /* Added font size */
+  border-radius: 6px;
+  text-shadow: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-/* Make buttons look like links */
 .nav-item button.nav-custom {
   background: none;
   border: none;
   font: inherit;
-  padding: 10px 20px; /* Match other nav items */
+  padding: 10px 18px;
 }
 
-.nav-custom:hover {
-  color: rgb(53, 201, 201);
-  text-shadow:
-    0 0 6px rgba(53, 201, 201, 0.7),
-    0 0 12px rgba(53, 201, 201, 0.5),
-    0 0 20px rgba(53, 201, 201, 0.3);
-  box-shadow: 0 0 8px rgba(53, 201, 201, 0.2);
+.nav-custom:hover,
+.nav-custom:focus-visible {
+  color: #ffffff !important;
+  background-color: rgba(96, 165, 250, 0.10);
+  outline: none;
 }
 
-/* Animated border glow - fixed to cover entire element */
-.nav-custom::before,
+/* Small accent underline instead of animated neon borders */
 .nav-custom::after {
   content: "";
   position: absolute;
-  top: -2px; /* Extend beyond element */
-  left: -2px; /* Extend beyond element */
-  right: -2px; /* Extend beyond element */
-  bottom: -2px; /* Extend beyond element */
-  border: 2px solid transparent;
-  border-radius: 10px; /* Slightly larger radius */
-  pointer-events: none;
-  transition: transform 0.35s ease, border-color 0.3s ease;
-}
-
-.nav-custom::before {
-  border-top-color: rgba(53, 201, 201, 0.3);
-  border-bottom-color: rgba(53, 201, 201, 0.3);
+  left: 18px;
+  right: 18px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: #60a5fa;
   transform: scaleX(0);
-  transform-origin: center;
+  transform-origin: left;
+  transition: transform 0.2s ease;
 }
 
-.nav-custom::after {
-  border-left-color: rgba(53, 201, 201, 0.3);
-  border-right-color: rgba(53, 201, 201, 0.3);
-  transform: scaleY(0);
-  transform-origin: center;
-}
-
-.nav-custom:hover::before {
+.nav-custom:hover::after,
+.nav-custom:focus-visible::after {
   transform: scaleX(1);
 }
 
-.nav-custom:hover::after {
-  transform: scaleY(1);
-}
-
-/* Center all nav items vertically */
 .navbar-nav {
   align-items: center;
+}
+
+@media (max-width: 768px) {
+  .nav-custom {
+    font-size: 0.88rem;
+    padding: 9px 12px;
+  }
 }

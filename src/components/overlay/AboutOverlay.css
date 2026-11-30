@@ -54,3 +54,24 @@
 .about-close-button:hover {
   transform: scale(1.2);
 }
+.about-header {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.about-avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(0, 234, 255, 0.5);
+  box-shadow: 0 0 15px rgba(0, 234, 255, 0.3);
+  flex-shrink: 0;
+}
+
+.about-box h2 {
+  margin: 0;
+  /* keep your existing h2 styles */
+}

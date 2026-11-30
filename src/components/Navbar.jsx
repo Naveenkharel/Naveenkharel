@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import './Navbar.css';
 
-const Navbar = ({ onContactClick, onSkillsClick, onAboutClick }) => {
+const Navbar = ({ onContactClick, onSkillsClick, onAboutClick, onProjectsClick }) => {
   const location = useLocation();
 
   return (
@@ -18,6 +18,9 @@ const Navbar = ({ onContactClick, onSkillsClick, onAboutClick }) => {
             </li>
             <li className="nav-item">
               <button onClick={onSkillsClick} className="nav-link nav-custom">Skills</button>
+            </li>
+            <li className="nav-item">
+              <button onClick={onProjectsClick} className="nav-link nav-custom">Projects</button>
             </li>
             <li className="nav-item">
               <button onClick={onContactClick} className="nav-link nav-custom">Contact</button>

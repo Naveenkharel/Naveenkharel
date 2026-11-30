@@ -6,7 +6,7 @@ import './ContactOverlay.css';
 
 const ContactOverlay = ({ isOpen, onClose }) => {
   const initialValues = {
-    username: '', // changed from name to username
+    username: '', 
     email: '',
     message: '',
   };
@@ -26,15 +26,15 @@ const ContactOverlay = ({ isOpen, onClose }) => {
       });
 
       if (res.ok) {
-        alert('✅ Message sent!');
+        alert(' Message sent!');
         resetForm();
         onClose();
       } else {
-        alert('❌ Failed to send. Try again.');
+        alert(' Failed to send. Try again.');
       }
     } catch (error) {
       console.error('Error submitting form:', error);
-      alert('❌ Server error. Please try again later.');
+      alert(' Server error. Please try again later.');
     }
   };
 

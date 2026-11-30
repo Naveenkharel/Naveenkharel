@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import homepageImage from '../../assets/231.png';
 import '../../home.css';
 
-// Slide animations
+
 const slideInLeft = {
   hidden: { x: -60, opacity: 0 },
   visible: { x: 0, opacity: 1, transition: { duration: 0.8 } }
@@ -64,7 +64,7 @@ const Home = ({ showContact, setShowContact }) => {
               I am {' '}
               <Typewriter
                 options={{
-                  strings: ['a tech enthusiast', 'an engineer'],
+                  strings: ['a Tech Enthusiast', 'an Engineer'],
                   autoStart: true,
                   loop: true,
                   deleteSpeed: 50,

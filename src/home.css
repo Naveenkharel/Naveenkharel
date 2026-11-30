@@ -1,96 +1,156 @@
-/* Section styling */
+/* Professional portfolio hero: deep navy with a subtle technical texture */
 .hero-section-wrapper {
   position: relative;
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
   overflow: hidden;
+  background: #0b1220;
 }
 
 .hero-section {
   position: relative;
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
+  padding: 0 5vw;
+  color: #f8fafc;
+  background-color: #0b1220;
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
-  padding-left: 5vw;
-  color: white;
   overflow: hidden;
+  isolation: isolate;
 }
 
-/* Wrapper around text content */
+/* Soft blue light + faint grid — BOTH the radials and the grid drift */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 78% 28%, rgba(37, 99, 235, 0.20), transparent 45%),
+    radial-gradient(ellipse at 12% 82%, rgba(14, 116, 144, 0.14), transparent 40%),
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 95%);
+  animation: bgDrift 18s ease-in-out infinite alternate;
+}
+
+@keyframes bgDrift {
+  0% {
+    background-position: 0% 0%, 100% 100%, 0 0, 0 0;
+  }
+  100% {
+    background-position: 100% 60%, 0% 40%, 48px 48px, 48px 48px;
+  }
+}
+
+/* Ambient orbs — clearly visible, still soft */
+.hero-orbs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-orbs .orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.5;
+  will-change: transform;
+}
+
+.hero-orbs .orb-a {
+  width: 420px;
+  height: 420px;
+  background: #3b82f6;
+  top: 10%;
+  right: 12%;
+  animation: driftA 16s ease-in-out infinite;
+}
+
+.hero-orbs .orb-b {
+  width: 360px;
+  height: 360px;
+  background: #0891b2;
+  bottom: 10%;
+  left: 8%;
+  animation: driftB 20s ease-in-out infinite;
+}
+
+@keyframes driftA {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(-80px, 50px) scale(1.18); }
+}
+
+@keyframes driftB {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(70px, -60px) scale(1.15); }
+}
+
 .content-wrapper {
-  z-index: 2;
   position: relative;
+  z-index: 2;
+  max-width: 850px;
 }
 
-/* Text styles with refined neon glow */
 .intro-text {
-  font-size: 1.8rem;
- font-family: 'Bai Jamjuree', sans-serif;
-  
-  font-weight: 200;
   margin: 0;
-  color: #ffffff;
-  text-shadow: 0 0 2px rgb(37,121,121), 0 0 8px rgb(37,121,121), 0 0 12px rgb(37,121,121);
-  letter-spacing: 2px;
-  opacity: 0; /* for framer-motion initial state */
+  color: #cbd5e1;
+  font-family: 'Bai Jamjuree', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  text-shadow: none;
+  opacity: 0;
 }
 
+/* Name with a gentle, visible breathe */
 .display-name {
-  font-size: 3rem;
-  font-family: 'Bai Jamjuree', sans-serif;
-  font-weight: 250;
   margin: 10px 0;
-  color: #00eaff;
-  text-shadow: 0 0 4px rgb(37,121,121), 0 0 7px rgb(37,121,121), 0 0 8px rgb(37,121,121);
-  letter-spacing: 4px;
-  transform: scaleX(1.03); /* slight width increase */
-  opacity: 0; /* for framer-motion */
+  color: #93c5fd;
+  font-family: 'Bai Jamjuree', sans-serif;
+  font-size: 3.4rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.15;
+  text-shadow: none;
+  transform: none;
+  opacity: 0;
+  animation: nameBreathe 6s ease-in-out infinite;
+}
+
+@keyframes nameBreathe {
+  0%, 100% { text-shadow: 0 0 0 rgba(147, 197, 253, 0); }
+  50%      { text-shadow: 0 0 16px rgba(147, 197, 253, 0.5); }
 }
 
 .typing-text {
-  font-size: 1.8rem;
-  font-family: 'Bai Jamjuree', sans-serif;
-  font-weight: 500;
-  margin-top: 10px;
   display: flex;
   align-items: center;
   gap: 5px;
-  color: #ffffff;
-  text-shadow: 0 0 3px rgb(37,121,121), 0 0 6px rgb(37,121,121);
-  opacity: 0; /* for framer-motion */
+  margin-top: 14px;
+  color: #e2e8f0;
+  font-family: 'Bai Jamjuree', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 400;
+  text-shadow: none;
+  opacity: 0;
 }
 
-/* Cursor glow for typewriter */
 .typing-text .Typewriter__cursor {
-  color: #00ffee;
-  font-weight: bold;
-  animation: glowBlink 1s infinite;
+  color: #60a5fa;
+  font-weight: 500;
+  animation: cursorBlink 1s infinite;
 }
 
-@keyframes glowBlink {
-  0%, 100% {
-    opacity: 1;
-    text-shadow: 0 0 6px rgb(37,121,121);
-  }
-  50% {
-    opacity: 0.3;
-    text-shadow: none;
-  }
-}
-
-/* Responsive: shrink font size on smaller screens */
-@media (max-width: 768px) {
-  .display-name {
-    font-size: 2rem;
-    transform: scaleX(1.01);
-  }
-
-  .intro-text,
-  .typing-text {
-    font-size: 1.1rem;
-  }
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
 }

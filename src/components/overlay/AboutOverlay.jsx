@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import profileImg from '../../assets/profile.jpg';
 import './AboutOverlay.css';
 
 const AboutOverlay = ({ isOpen, onClose }) => {
@@ -20,11 +21,16 @@ const AboutOverlay = ({ isOpen, onClose }) => {
             transition={{ duration: 0.4 }}
           >
             <button className="about-close-button" onClick={onClose}>×</button>
-            <h2>About Me</h2>
+
+            <div className="about-header">
+              <img src={profileImg} alt="Naveen Kharel" className="about-avatar" />
+              <h2>About Me</h2>
+            </div>
+
             <p>
               I am Naveen Kharel, currently studying at Himalaya College of Engineering.
               I have a strong interest in problem-solving and enjoy learning through hands-on experience.
-              I’m always curious about how things work and like spending time exploring new technologies.
+              I'm always curious about how things work and like spending time exploring new technologies.
               Outside of academics, I value staying consistent and learning something useful every day.
             </p>
           </motion.div>
