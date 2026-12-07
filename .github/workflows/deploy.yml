@@ -19,9 +19,7 @@ env:
   APP_PORT: 5008
 
 jobs:
-  # -------------------------
   # CI: Build and validate
-  # -------------------------
   ci:
     name: Build and Test
     runs-on: ubuntu-latest
@@ -41,13 +39,11 @@ jobs:
           push: false
           tags: portfolio:test
 
-  # -------------------------
   # CD: Publish Docker image
-  # -------------------------
   publish:
     name: Publish to GHCR
     needs: ci
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
 
     permissions:
@@ -78,36 +74,41 @@ jobs:
             ghcr.io/naveenkharel/portfolio:latest
             ghcr.io/naveenkharel/portfolio:${{ github.sha }}
 
-  # -------------------------
-  # CD: Deploy to AWS EC2
-  # -------------------------
+  # CD: Deploy directly on EC2
   deploy:
     name: Deploy to AWS EC2
     needs: publish
-    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: [self-hosted, linux, x64]
 
     steps:
-      - name: Deploy through SSH
-        uses: appleboy/ssh-action@v1.2.0
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ${{ secrets.EC2_USER }}
-          key: ${{ secrets.EC2_SSH_KEY }}
-          script: |
-            docker pull ghcr.io/naveenkharel/portfolio:latest
+      - name: Pull latest Docker image
+        run: docker pull ghcr.io/naveenkharel/portfolio:latest
 
-            docker stop portfolio || true
-            docker rm portfolio || true
+      - name: Restart portfolio container
+        env:
+          MONGO_URL: ${{ secrets.MONGO_URL }}
+          EMAIL_USER: ${{ secrets.EMAIL_USER }}
+          EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
+        run: |
+          set -e
 
-            docker run -d \
-              --name portfolio \
-              --restart unless-stopped \
-              -p 80:5008 \
-              -e PORT=5008 \
-              -e MONGO_URL='${{ secrets.MONGO_URL }}' \
-              -e EMAIL_USER='${{ secrets.EMAIL_USER }}' \
-              -e EMAIL_PASS='${{ secrets.EMAIL_PASS }}' \
-              ghcr.io/naveenkharel/portfolio:latest
+          docker rm -f portfolio || true
 
-            sleep 5
-            curl --fail http://localhost/ || exit 1
+          docker run -d \
+            --name portfolio \
+            --restart unless-stopped \
+            -p 80:5008 \
+            -e PORT=5008 \
+            -e MONGO_URL \
+            -e EMAIL_USER \
+            -e EMAIL_PASS \
+            ghcr.io/naveenkharel/portfolio:latest
+
+      - name: Verify deployment
+        run: |
+          sleep 5
+          curl --fail http://localhost/ || {
+            docker logs --tail 50 portfolio
+            exit 1
+          }
