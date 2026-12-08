@@ -98,7 +98,7 @@ jobs:
           docker run -d \
             --name portfolio \
             --restart unless-stopped \
-            -p 80:5008 \
+            -p 127.0.0.1:5008:5008 \\
             -e PORT=5008 \
             -e MONGO_URL \
             -e EMAIL_USER \
