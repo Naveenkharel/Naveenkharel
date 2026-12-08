@@ -108,7 +108,7 @@ jobs:
       - name: Verify deployment
         run: |
           sleep 5
-          curl --fail http://localhost/ || {
+          curl --fail http://127.0.0.1:5008/ || {
             docker logs --tail 50 portfolio
             exit 1
           }
