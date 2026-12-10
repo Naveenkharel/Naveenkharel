@@ -9,22 +9,22 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(2, 10, 30, 0.75);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  background-color: rgba(6, 10, 19, 0.8);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: clamp(0.75rem, 3vw, 1.5rem);
   box-sizing: border-box;
   overflow-y: auto;
-  z-index: 10000;         /* above navbar (900) — fixes click-through */
+  z-index: 10000;
   pointer-events: auto;
 }
 
-/* About overlay uses top-aligned layout (tall content) */
-
-
 @media (prefers-reduced-motion: reduce) {
-  .overlay-backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .overlay-backdrop {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }

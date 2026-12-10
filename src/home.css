@@ -1,156 +1,275 @@
-/* Professional portfolio hero: deep navy with a subtle technical texture */
+@import url('https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
 .hero-section-wrapper {
   position: relative;
   width: 100%;
   min-height: 100vh;
   overflow: hidden;
-  background: #0b1220;
+  background: #090e18;
+}
+
+/* Live interactive canvas layering */
+.hero-live-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subdued grid */
+.hero-mesh-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background-image: 
+    linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 30% 50%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.1) 80%);
 }
 
 .hero-section {
   position: relative;
   width: 100%;
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  padding: 0 5vw;
+  padding: 0 7vw;
   color: #f8fafc;
-  background-color: #0b1220;
+  background-color: #090e18;
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
-  overflow: hidden;
-  isolation: isolate;
+  z-index: 3;
 }
 
-/* Soft blue light + faint grid — BOTH the radials and the grid drift */
+/* Faint ambient dark lighting */
 .hero-section::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 0;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse at 78% 28%, rgba(37, 99, 235, 0.20), transparent 45%),
-    radial-gradient(ellipse at 12% 82%, rgba(14, 116, 144, 0.14), transparent 40%),
-    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 95%);
-  animation: bgDrift 18s ease-in-out infinite alternate;
-}
-
-@keyframes bgDrift {
-  0% {
-    background-position: 0% 0%, 100% 100%, 0 0, 0 0;
-  }
-  100% {
-    background-position: 100% 60%, 0% 40%, 48px 48px, 48px 48px;
-  }
-}
-
-/* Ambient orbs — clearly visible, still soft */
-.hero-orbs {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.hero-orbs .orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(70px);
-  opacity: 0.5;
-  will-change: transform;
-}
-
-.hero-orbs .orb-a {
-  width: 420px;
-  height: 420px;
-  background: #3b82f6;
-  top: 10%;
-  right: 12%;
-  animation: driftA 16s ease-in-out infinite;
-}
-
-.hero-orbs .orb-b {
-  width: 360px;
-  height: 360px;
-  background: #0891b2;
-  bottom: 10%;
-  left: 8%;
-  animation: driftB 20s ease-in-out infinite;
-}
-
-@keyframes driftA {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50%      { transform: translate(-80px, 50px) scale(1.18); }
-}
-
-@keyframes driftB {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50%      { transform: translate(70px, -60px) scale(1.15); }
+  z-index: -1;
+  background: 
+    radial-gradient(circle at 15% 45%, rgba(56, 189, 248, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 80% 30%, rgba(30, 58, 138, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(15, 23, 42, 0.7) 0%, #090e18 100%);
 }
 
 .content-wrapper {
-  position: relative;
-  z-index: 2;
+  width: 100%;
   max-width: 850px;
+  position: relative;
 }
 
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Status Pill with breathing animation */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-family: 'Bai Jamjuree', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
+  margin-bottom: 24px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #38bdf8;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+  display: inline-block;
+  animation: radarPulse 2s infinite ease-in-out;
+}
+
+@keyframes radarPulse {
+  0%, 100% { opacity: 0.5; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Intro Text */
 .intro-text {
   margin: 0;
+  color: #94a3b8;
+  font-family: 'Bai Jamjuree', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+/* Formal Name Typography */
+.display-name {
+  margin: 8px 0 14px 0;
+  color: #ffffff;
+  font-family: 'Bai Jamjuree', sans-serif;
+  font-size: 3.6rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+}
+
+/* Subtitle & Typewriter Container */
+.typing-text {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 28px 0;
   color: #cbd5e1;
   font-family: 'Bai Jamjuree', sans-serif;
   font-size: 1.35rem;
   font-weight: 400;
-  letter-spacing: 1.5px;
-  text-shadow: none;
-  opacity: 0;
 }
 
-/* Name with a gentle, visible breathe */
-.display-name {
-  margin: 10px 0;
-  color: #93c5fd;
-  font-family: 'Bai Jamjuree', sans-serif;
-  font-size: 3.4rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-  line-height: 1.15;
-  text-shadow: none;
-  transform: none;
-  opacity: 0;
-  animation: nameBreathe 6s ease-in-out infinite;
-}
-
-@keyframes nameBreathe {
-  0%, 100% { text-shadow: 0 0 0 rgba(147, 197, 253, 0); }
-  50%      { text-shadow: 0 0 16px rgba(147, 197, 253, 0.5); }
-}
-
-.typing-text {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 14px;
-  color: #e2e8f0;
-  font-family: 'Bai Jamjuree', sans-serif;
-  font-size: 1.45rem;
-  font-weight: 400;
-  text-shadow: none;
-  opacity: 0;
-}
-
-.typing-text .Typewriter__cursor {
-  color: #60a5fa;
+.typewriter-container {
+  color: #38bdf8;
   font-weight: 500;
+}
+
+.Typewriter__cursor {
+  color: #38bdf8;
   animation: cursorBlink 1s infinite;
 }
 
 @keyframes cursorBlink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.35; }
+}
+
+/* Download Resume Button */
+.cta-container {
+  margin-top: 8px;
+}
+
+.btn-download-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(14, 165, 233, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #38bdf8;
+  font-family: 'Bai Jamjuree', sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-download-resume:hover {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.6);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.15);
+}
+
+.btn-download-resume:active {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  font-size: 1.1rem;
+}
+
+/* Footer Section */
+.hero-footer {
+  position: absolute;
+  bottom: 40px;
+  left: 7vw;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  z-index: 5;
+}
+
+.social-links {
+  display: flex;
+  gap: 14px;
+}
+
+.social-icon-link {
+  color: #94a3b8;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.social-icon-link:hover {
+  color: #38bdf8;
+  transform: translateY(-2px);
+}
+
+.divider-dot {
+  width: 4px;
+  height: 4px;
+  background-color: #334155;
+  border-radius: 50%;
+}
+
+.location-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #64748b;
+  font-family: 'Bai Jamjuree', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+}
+
+.loc-icon {
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+/* Subtle mouse scroll hint at bottom-right */
+.scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  right: 7vw;
+  width: 22px;
+  height: 36px;
+  border: 1.5px solid rgba(148, 163, 184, 0.3);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  z-index: 5;
+}
+
+.mouse-wheel {
+  width: 3px;
+  height: 6px;
+  background-color: #38bdf8;
+  border-radius: 2px;
+  margin-top: 6px;
+  animation: wheelScroll 1.8s infinite ease-in-out;
+}
+
+@keyframes wheelScroll {
+  0% { transform: translateY(0); opacity: 1; }
+  60% { transform: translateY(8px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+@media (max-width: 768px) {
+  .display-name { font-size: 2.6rem; }
+  .typing-text { font-size: 1.15rem; }
+  .hero-footer { bottom: 24px; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .scroll-hint { display: none; }
 }
