@@ -9,21 +9,22 @@ const Navbar = ({ onContactClick, onSkillsClick, onAboutClick, onProjectsClick }
     <nav className="navbar navbar-expand-lg">
       <div className="container-fluid px-4">
         <div className="collapse navbar-collapse show" id="navbarNav">
-          <ul className="navbar-nav d-flex flex-row gap-5 custom-font align-items-center">
+          {/* Removed d-flex, flex-row, and gap-5 to let CSS handle the layout */}
+          <ul className="navbar-nav custom-font align-items-center">
             <li className="nav-item">
-              <Link to="/" className="nav-link nav-custom">Home</Link>
+              <Link to="/" className="nav-custom">Home</Link>
             </li>
             <li className="nav-item">
-              <button onClick={onAboutClick} className="nav-link nav-custom">About</button>
+              <button onClick={onAboutClick} className="nav-custom">About</button>
             </li>
             <li className="nav-item">
-              <button onClick={onSkillsClick} className="nav-link nav-custom">Skills</button>
+              <button onClick={onSkillsClick} className="nav-custom">Skills</button>
             </li>
             <li className="nav-item">
-              <button onClick={onProjectsClick} className="nav-link nav-custom">Projects</button>
+              <button onClick={onProjectsClick} className="nav-custom">Projects</button>
             </li>
             <li className="nav-item">
-              <button onClick={onContactClick} className="nav-link nav-custom">Contact</button>
+              <button onClick={onContactClick} className="nav-custom">Contact</button>
             </li>
           </ul>
         </div>
