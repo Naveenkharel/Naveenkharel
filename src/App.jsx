@@ -8,27 +8,29 @@ import ProjectsOverlay from './components/overlay/ProjectsOverlay';
 import './App.css';
 
 function App() {
-  const [showContact, setShowContact] = React.useState(false);
-  const [showAbout, setShowAbout] = React.useState(false);
-  const [showSkills, setShowSkills] = React.useState(false);
-  const [showProjects, setShowProjects] = React.useState(false);
+  // One state controls which overlay is open (null = none).
+  // Only one overlay can ever be open at a time.
+  const [activeOverlay, setActiveOverlay] = React.useState(null);
+
+  const close = () => setActiveOverlay(null);
 
   return (
     <div className="app-container">
       <div className="navbar-glass-container">
         <Navbar
-          onContactClick={() => setShowContact(true)}
-          onSkillsClick={() => setShowSkills(true)}
-          onAboutClick={() => setShowAbout(true)}
-          onProjectsClick={() => setShowProjects(true)}
+          onContactClick={() => setActiveOverlay('contact')}
+          onSkillsClick={() => setActiveOverlay('skills')}
+          onAboutClick={() => setActiveOverlay('about')}
+          onProjectsClick={() => setActiveOverlay('projects')}
         />
       </div>
 
       <AppRoutes />
-      <ContactOverlay isOpen={showContact} onClose={() => setShowContact(false)} />
-      <AboutOverlay isOpen={showAbout} onClose={() => setShowAbout(false)} />
-      <SkillsOverlay isOpen={showSkills} onClose={() => setShowSkills(false)} />
-      <ProjectsOverlay isOpen={showProjects} onClose={() => setShowProjects(false)} />
+
+      <ContactOverlay  isOpen={activeOverlay === 'contact'}  onClose={close} />
+      <AboutOverlay    isOpen={activeOverlay === 'about'}    onClose={close} />
+      <SkillsOverlay   isOpen={activeOverlay === 'skills'}   onClose={close} />
+      <ProjectsOverlay isOpen={activeOverlay === 'projects'} onClose={close} />
     </div>
   );
 }

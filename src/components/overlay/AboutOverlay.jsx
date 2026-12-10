@@ -1,17 +1,21 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import profileImg from '../../assets/profile.jpg';
+import { useOverlayLock } from '../../hooks/useOverlayLock';
 import './AboutOverlay.css';
 
 const AboutOverlay = ({ isOpen, onClose }) => {
+  useOverlayLock(isOpen);
+
   return (
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="overlay-backdrop"
+          className="overlay-backdrop about-backdrop"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          onClick={onClose}
         >
           <motion.div
             className="about-box"
@@ -19,6 +23,7 @@ const AboutOverlay = ({ isOpen, onClose }) => {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
             transition={{ duration: 0.4 }}
+            onClick={(e) => e.stopPropagation()}
           >
             <button className="about-close-button" onClick={onClose}>×</button>
 

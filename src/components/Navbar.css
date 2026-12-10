@@ -73,3 +73,19 @@
     padding: 9px 12px;
   }
 }
+@media (max-width: 600px) {
+  .navbar-nav {
+    gap: 0.5rem !important;    /* override gap-5 (3rem) */
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .nav-custom {
+    font-size: 0.8rem;
+    padding: 8px 10px;
+    letter-spacing: 0.4px;
+  }
+  .nav-custom::after {
+    left: 10px;
+    right: 10px;
+  }
+}

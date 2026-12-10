@@ -1,11 +1,10 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  FaPython, FaJava, FaReact, FaNodeJs, FaHtml5, FaCss3Alt, FaJs, FaDatabase
+  FaPython, FaReact, FaNodeJs, FaHtml5, FaCss3Alt, FaJs
 } from 'react-icons/fa';
-import {
-  SiC, SiCplusplus, SiMongodb, SiExpress, SiTensorflow
-} from 'react-icons/si';
+import { SiC, SiCplusplus, SiExpress, SiMongodb } from 'react-icons/si';
+import { useOverlayLock } from '../../hooks/useOverlayLock';
 import './SkillsOverlay.css';
 
 const skills = [
@@ -22,6 +21,8 @@ const skills = [
 ];
 
 const SkillsOverlay = ({ isOpen, onClose }) => {
+  useOverlayLock(isOpen);
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -30,6 +31,7 @@ const SkillsOverlay = ({ isOpen, onClose }) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          onClick={onClose}
         >
           <motion.div
             className="overlay-box skills-overlay-box"
@@ -37,6 +39,7 @@ const SkillsOverlay = ({ isOpen, onClose }) => {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 50, opacity: 0 }}
             transition={{ duration: 0.4 }}
+            onClick={(e) => e.stopPropagation()}
           >
             <button className="overlay-close-button" onClick={onClose}>×</button>
             <h2 className="overlay-title">My Skills</h2>

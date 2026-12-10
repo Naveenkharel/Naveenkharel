@@ -1,0 +1,30 @@
+/* ============================================================
+   Shared overlay backdrop.
+   Import ONCE in main.jsx. Do NOT redefine .overlay-backdrop
+   in AboutOverlay.css / ContactOverlay.css / etc.
+   ============================================================ */
+
+.overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(2, 10, 30, 0.75);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  box-sizing: border-box;
+  overflow-y: auto;
+  z-index: 10000;         /* above navbar (900) — fixes click-through */
+  pointer-events: auto;
+}
+
+/* About overlay uses top-aligned layout (tall content) */
+
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay-backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}

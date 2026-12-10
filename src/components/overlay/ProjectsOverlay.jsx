@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
+import { useOverlayLock } from '../../hooks/useOverlayLock';
 import './ProjectsOverlay.css';
 
 const projects = [
@@ -39,6 +40,8 @@ const projects = [
 ];
 
 const ProjectsOverlay = ({ isOpen, onClose }) => {
+  useOverlayLock(isOpen);
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -47,6 +50,7 @@ const ProjectsOverlay = ({ isOpen, onClose }) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          onClick={onClose}
         >
           <motion.div
             className="overlay-box projects-overlay-box"
@@ -54,10 +58,9 @@ const ProjectsOverlay = ({ isOpen, onClose }) => {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 50, opacity: 0 }}
             transition={{ duration: 0.4 }}
+            onClick={(e) => e.stopPropagation()}
           >
-            <button className="overlay-close-button" onClick={onClose}>
-              ×
-            </button>
+            <button className="overlay-close-button" onClick={onClose}>×</button>
             <h2 className="overlay-title">My Projects</h2>
 
             <div className="projects-scroll-container">
@@ -74,30 +77,18 @@ const ProjectsOverlay = ({ isOpen, onClose }) => {
 
                     <div className="project-tech">
                       {project.tech.map((t, i) => (
-                        <span key={i} className="tech-tag">
-                          {t}
-                        </span>
+                        <span key={i} className="tech-tag">{t}</span>
                       ))}
                     </div>
 
                     <div className="project-links">
                       {project.github && (
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="project-link"
-                        >
+                        <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-link">
                           <FaGithub /> Code
                         </a>
                       )}
                       {project.live && (
-                        <a
-                          href={project.live}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="project-link"
-                        >
+                        <a href={project.live} target="_blank" rel="noopener noreferrer" className="project-link">
                           <FaExternalLinkAlt /> Live
                         </a>
                       )}

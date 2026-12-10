@@ -1,19 +1,4 @@
-.overlay-backdrop {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(2, 10, 30, 0.75);
-  backdrop-filter: blur(5px);
-  z-index: 1000;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;      /* start, not center, so tall content scrolls */
-  padding: 5vh 4vw;              /* responsive breathing room */
-  overflow-y: auto;
-  box-sizing: border-box;
-}
+/* Backdrop lives in OverlayBase.css — do not redefine here */
 
 .about-box {
   position: relative;
@@ -25,10 +10,9 @@
   font-family: 'Bai Jamjuree', sans-serif;
   text-align: justify;
   line-height: 1.6;
-
-  width: 100%;                    /* fills padded backdrop */
+  width: 100%;
   max-width: 800px;
-  max-height: calc(90vh - 4rem);  /* fits within viewport */
+  max-height: calc(100dvh - 2 * clamp(0.75rem, 3vw, 1.5rem) - 2rem);
   padding: clamp(1rem, 4vw, 2rem);
   overflow-y: auto;
   box-sizing: border-box;
@@ -39,7 +23,7 @@
   align-items: center;
   gap: clamp(0.75rem, 3vw, 1.2rem);
   margin-bottom: 1.2rem;
-  flex-wrap: wrap;               /* allows stacking on tiny screens */
+  flex-wrap: wrap;
 }
 
 .about-avatar {
@@ -70,18 +54,9 @@
   transition: transform 0.2s ease;
 }
 
-.about-close-button:hover {
-  transform: scale(1.2);
-}
+.about-close-button:hover { transform: scale(1.2); }
 
-/* Mobile: stack avatar above text */
 @media (max-width: 480px) {
-  .about-header {
-    flex-direction: column;
-    text-align: center;
-  }
-  .about-box {
-    text-align: left; /* justify is rough on narrow columns */
-    padding: 1rem;
-  }
+  .about-header { flex-direction: column; text-align: center; }
+  .about-box { text-align: left; padding: 1rem; }
 }
