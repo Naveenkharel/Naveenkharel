@@ -70,30 +70,12 @@
   overflow: hidden;
 }
 
-/* Glow effect on hover */
-.project-card::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  border-radius: 12px;
-  border: 1px solid transparent;
-  background: linear-gradient(45deg, rgba(0, 234, 255, 0.4), transparent, rgba(53, 201, 201, 0.4)) border-box;
-  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: destination-out;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-
+/* Replaced the mask property with a simple inset shadow glow for hover */
 .project-card:hover {
   background: linear-gradient(145deg, rgba(12, 17, 26, 1), rgba(16, 21, 31, 1));
-  box-shadow: 0 8px 25px rgba(0, 234, 255, 0.15);
+  box-shadow: 0 8px 25px rgba(0, 234, 255, 0.15), inset 0 0 0 1px rgba(0, 234, 255, 0.3);
   transform: translateY(-4px);
-}
-
-.project-card:hover::before {
-  opacity: 1; /* Shows the glowing gradient border */
+  border-color: rgba(0, 234, 255, 0.2);
 }
 
 .project-title {
