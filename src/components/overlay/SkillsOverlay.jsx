@@ -1,9 +1,13 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  FaPython, FaReact, FaNodeJs, FaHtml5, FaCss3Alt, FaJs
+  FaPython, FaReact, FaNodeJs, FaHtml5, FaCss3Alt, FaJs, FaLinux, 
+  FaNetworkWired, FaMicrochip, FaBrain
 } from 'react-icons/fa';
-import { SiC, SiCplusplus, SiExpress, SiMongodb } from 'react-icons/si';
+import {
+  SiC, SiCplusplus, SiExpress, SiMongodb, SiFlask, SiScapy, 
+  SiArduino, SiOpencv, SiNumpy, SiPandas, SiTensorflow
+} from 'react-icons/si';
 import { useOverlayLock } from '../../hooks/useOverlayLock';
 import './SkillsOverlay.css';
 
@@ -18,51 +22,14 @@ const skills = [
   { icon: <SiExpress />, label: 'Express' },
   { icon: <FaNodeJs />, label: 'Node.js' },
   { icon: <SiMongodb />, label: 'MongoDB' },
+  { icon: <SiFlask />, label: 'Flask' },
+  { icon: <FaLinux />, label: 'Linux' },
+  { icon: <SiScapy />, label: 'Scapy' },
+  { icon: <FaNetworkWired />, label: 'NS-3' },
+  { icon: <SiArduino />, label: 'Embedded' },
+  { icon: <FaMicrochip />, label: 'Arduino' },
+  { icon: <SiTensorflow />, label: 'TensorFlow' },
+  { icon: <SiOpencv />, label: 'OpenCV' },
+  { icon: <FaBrain />, label: 'Machine Learning' },
+  { icon: <SiNumpy />, label: 'NumPy' },
 ];
-
-const SkillsOverlay = ({ isOpen, onClose }) => {
-  useOverlayLock(isOpen);
-
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          className="overlay-backdrop"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-        >
-          <motion.div
-            className="overlay-box skills-overlay-box"
-            initial={{ y: 50, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 50, opacity: 0 }}
-            transition={{ duration: 0.4 }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button className="overlay-close-button" onClick={onClose}>×</button>
-            <h2 className="overlay-title">My Skills</h2>
-            <div className="skills-scroll-container">
-              <div className="skills-grid">
-                {skills.map((skill, index) => (
-                  <motion.div
-                    key={index}
-                    className="skill-card"
-                    whileHover={{ scale: 1.1 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <div className="skill-icon">{skill.icon}</div>
-                    <div className="skill-label">{skill.label}</div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-};
-
-export default SkillsOverlay;

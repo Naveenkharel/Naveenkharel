@@ -6,37 +6,47 @@ import './ProjectsOverlay.css';
 
 const projects = [
   {
-    title: 'Portfolio Website',
-    description:
-      'A responsive personal portfolio built with React, Framer Motion, and a custom neon UI. Features animated overlays for About, Skills, Contact, and Projects.',
-    tech: ['React', 'Framer Motion', 'CSS'],
-    github: 'https://github.com/naveenkharel',
-    live: '#',
-  },
-  {
-    title: 'Contact Form API',
-    description:
-      'A Node.js + Express backend that accepts contact form submissions and stores them in MongoDB. Validated with Yup on the frontend.',
-    tech: ['Node.js', 'Express', 'MongoDB'],
-    github: 'https://github.com/naveenkharel',
+    title: 'Dynamic Bandwidth Allocation',
+    description: 'A Linux environment-based access point system that intelligently allocates bandwidth according to user demand, ensuring fairness across the network. It uses Scapy for packet sniffing, Flask for the dashboard, and machine learning to optimize satisfaction rates.',
+    tech: ['Python', 'Flask', 'Scapy', 'Machine Learning', 'Linux'],
+    github: 'https://github.com/Naveenkharel/dynamic-allocation',
     live: null,
   },
   {
-    title: 'Skills Dashboard',
-    description:
-      'An interactive skills showcase with horizontally scrollable neon cards and icon-based tech stack display.',
-    tech: ['React', 'CSS', 'React Icons'],
-    github: 'https://github.com/naveenkharel',
+    title: 'SHIELD: MARL DDoS Detection',
+    description: 'A Multi-Agent Reinforcement Learning (MARL) based DDoS attack detection and prevention system. Simulated in NS-3 to test the effectiveness of the defense mechanisms against complex network attacks.',
+    tech: ['Python', 'NS-3', 'MARL', 'Cybersecurity'],
+    github: 'https://github.com/Naveenkharel/SHIELD',
     live: null,
   },
   {
-    title: 'C++ Problem Solver',
-    description:
-      'A collection of data structure and algorithm solutions written in C++ for practice and competitive programming.',
-    tech: ['C++', 'DSA'],
-    github: 'https://github.com/naveenkharel',
+    title: 'Vending Machine (Seed Dispenser)',
+    description: 'An embedded system and web interface for a smart seed dispenser. Utilizes a Mega 2560 board for hardware control, integrated with a React frontend and backend for seamless inventory and transaction management.',
+    tech: ['React', 'Embedded Systems', 'Arduino Mega', 'Node.js'],
+    github: 'https://github.com/Naveenkharel/vending-software',
+    live: 'https://vending-machine-jdgm.onrender.com/',
+  },
+  {
+    title: 'NSL: Hand Sign Recognition',
+    description: 'A custom machine learning model trained on a self-prepared dataset to recognize specific hand signs (currently focusing on "k", "kha", and "yes/no"). Demonstrates end-to-end dataset creation and model training.',
+    tech: ['Python', 'Machine Learning', 'Computer Vision'],
+    github: 'https://github.com/Naveenkharel/NSL',
     live: null,
   },
+  {
+    title: 'Mini Ray Tracing Engine',
+    description: 'A lightweight 3D rendering engine built from scratch in C++. It uses ray tracing algorithms to generate realistic lighting, shadows, and reflections, demonstrating core computer graphics principles.',
+    tech: ['C++', 'Computer Graphics', 'Algorithms'],
+    github: 'https://github.com/Naveenkharel/MiniRayTracingEngine',
+    live: null,
+  },
+  {
+    title: 'Flask MySQL CI/CD Pipeline',
+    description: 'A backend project demonstrating a complete CI/CD pipeline for a Flask application integrated with a MySQL database. Features automated testing and deployment workflows.',
+    tech: ['Python', 'Flask', 'MySQL', 'CI/CD'],
+    github: 'https://github.com/Naveenkharel/flask-mysql-cicd-pipeline',
+    live: null,
+  }
 ];
 
 const ProjectsOverlay = ({ isOpen, onClose }) => {
@@ -69,7 +79,7 @@ const ProjectsOverlay = ({ isOpen, onClose }) => {
                   <motion.div
                     key={index}
                     className="project-card"
-                    whileHover={{ scale: 1.03 }}
+                    whileHover={{ y: -5, scale: 1.02 }}
                     transition={{ duration: 0.2 }}
                   >
                     <h3 className="project-title">{project.title}</h3>
@@ -88,8 +98,8 @@ const ProjectsOverlay = ({ isOpen, onClose }) => {
                         </a>
                       )}
                       {project.live && (
-                        <a href={project.live} target="_blank" rel="noopener noreferrer" className="project-link">
-                          <FaExternalLinkAlt /> Live
+                        <a href={project.live} target="_blank" rel="noopener noreferrer" className="project-link live-link">
+                          <FaExternalLinkAlt /> Live Demo
                         </a>
                       )}
                     </div>
