@@ -1,15 +1,16 @@
 .overlay-backdrop {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   background-color: rgba(2, 10, 30, 0.75);
   backdrop-filter: blur(5px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
+  padding: 1rem;
+  box-sizing: border-box;
 }
 
 .overlay-box {
@@ -17,22 +18,21 @@
   background-color: #10151f;
   border: 1px solid rgba(53, 201, 201, 0.2);
   border-radius: 16px;
-  padding: 2rem;
-  width: 90%;
+  padding: clamp(1rem, 4vw, 2rem);
+  width: 100%;
   max-width: 1200px;
-  max-height: 80vh;
+  max-height: 90vh;
   color: white;
   box-shadow: 0 0 12px rgba(53, 201, 201, 0.2);
   overflow: hidden;
-}
-
-.skills-overlay-box {
-  margin-top: 4vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
 }
 
 .overlay-title {
-   font-family: 'Bai Jamjuree', sans-serif;
-  font-size: 1.6rem;
+  font-family: 'Bai Jamjuree', sans-serif;
+  font-size: clamp(1.3rem, 4vw, 1.6rem);
   color: #00eaff;
   margin-bottom: 1rem;
   text-align: center;
@@ -40,38 +40,33 @@
 
 .overlay-close-button {
   position: absolute;
-  top: 15px;
-  right: 20px;
-  font-size: 1.5rem;
+  top: 12px;
+  right: 15px;
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
   background: transparent;
   border: none;
   color: #00eaff;
   cursor: pointer;
   transition: transform 0.2s;
 }
+.overlay-close-button:hover { transform: scale(1.2); }
 
-.overlay-close-button:hover {
-  transform: scale(1.2);
-}
-
-/* Scrollable horizontal container */
+/* Default: horizontal scroll (good on desktop) */
 .skills-scroll-container {
   overflow-x: auto;
   overflow-y: hidden;
-  white-space: nowrap;
   padding: 1rem 0;
+  -webkit-overflow-scrolling: touch;
 }
 
-/* Flex row of skill cards */
 .skills-grid {
   display: flex;
   flex-direction: row;
   gap: 1rem;
   padding: 0 1rem;
-  min-width: fit-content;
+  width: max-content;   /* ensures horizontal scroll triggers */
 }
 
-/* Skill card design */
 .skill-card {
   display: flex;
   flex-direction: column;
@@ -85,14 +80,31 @@
 }
 
 .skill-icon {
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 5vw, 2rem);
   color: #00eaff;
   margin-bottom: 0.5rem;
 }
 
 .skill-label {
   color: #ffffff;
-  font-size: 0.9rem;
- font-family: 'Bai Jamjuree', sans-serif;
+  font-size: clamp(0.78rem, 2.2vw, 0.9rem);
+  font-family: 'Bai Jamjuree', sans-serif;
   text-align: center;
+}
+
+/* Mobile: switch to wrapping grid, no horizontal scroll */
+@media (max-width: 600px) {
+  .skills-scroll-container {
+    overflow-x: hidden;
+    overflow-y: auto;
+    max-height: 60vh;
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+    width: auto;
+    gap: 0.75rem;
+    padding: 0 0.5rem;
+  }
+  .skill-card { min-width: 0; }
 }

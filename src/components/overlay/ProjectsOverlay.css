@@ -1,15 +1,16 @@
 .overlay-backdrop {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   background-color: rgba(2, 10, 30, 0.75);
   backdrop-filter: blur(5px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1000;
+  padding: 1rem;
+  box-sizing: border-box;
 }
 
 .overlay-box {
@@ -17,24 +18,21 @@
   background-color: #10151f;
   border: 1px solid rgba(53, 201, 201, 0.2);
   border-radius: 16px;
-  padding: 2rem;
-  width: 90%;
+  padding: clamp(1rem, 4vw, 2rem);
+  width: 100%;
   max-width: 1200px;
-  max-height: 80vh;
+  max-height: 90vh;
   color: white;
   box-shadow: 0 0 12px rgba(53, 201, 201, 0.2);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-}
-
-.projects-overlay-box {
-  margin-top: 4vh;
+  box-sizing: border-box;
 }
 
 .overlay-title {
   font-family: 'Bai Jamjuree', sans-serif;
-  font-size: 1.6rem;
+  font-size: clamp(1.3rem, 4vw, 1.6rem);
   color: #00eaff;
   margin-bottom: 1rem;
   text-align: center;
@@ -42,9 +40,9 @@
 
 .overlay-close-button {
   position: absolute;
-  top: 15px;
-  right: 20px;
-  font-size: 1.5rem;
+  top: 12px;
+  right: 15px;
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
   background: transparent;
   border: none;
   color: #00eaff;
@@ -52,11 +50,8 @@
   transition: transform 0.2s;
 }
 
-.overlay-close-button:hover {
-  transform: scale(1.2);
-}
+.overlay-close-button:hover { transform: scale(1.2); }
 
-/* Scrollable vertical container */
 .projects-scroll-container {
   overflow-y: auto;
   overflow-x: hidden;
@@ -64,11 +59,10 @@
   flex: 1;
 }
 
-/* Responsive grid of cards */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.2rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: clamp(0.8rem, 2vw, 1.2rem);
   padding: 0 0.5rem;
 }
 
@@ -76,7 +70,7 @@
   display: flex;
   flex-direction: column;
   background-color: #0c111a;
-  padding: 1.2rem;
+  padding: clamp(0.9rem, 2.5vw, 1.2rem);
   border-radius: 10px;
   border: 1px solid rgba(53, 201, 201, 0.15);
   box-shadow: 0 0 10px rgba(53, 201, 201, 0.15);
@@ -91,14 +85,14 @@
 .project-title {
   font-family: 'Bai Jamjuree', sans-serif;
   color: #00eaff;
-  font-size: 1.1rem;
+  font-size: clamp(1rem, 2.5vw, 1.1rem);
   margin: 0 0 0.6rem 0;
 }
 
 .project-description {
   font-family: 'Bai Jamjuree', sans-serif;
   color: #cbd5e1;
-  font-size: 0.88rem;
+  font-size: clamp(0.82rem, 2vw, 0.88rem);
   line-height: 1.5;
   text-align: justify;
   flex: 1;
@@ -114,7 +108,7 @@
 
 .tech-tag {
   font-family: 'Bai Jamjuree', sans-serif;
-  font-size: 0.72rem;
+  font-size: clamp(0.68rem, 1.8vw, 0.72rem);
   color: #00eaff;
   background: rgba(0, 234, 255, 0.08);
   border: 1px solid rgba(0, 234, 255, 0.3);
@@ -124,6 +118,7 @@
 
 .project-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.8rem;
 }
 
@@ -132,7 +127,7 @@
   align-items: center;
   gap: 0.3rem;
   font-family: 'Bai Jamjuree', sans-serif;
-  font-size: 0.82rem;
+  font-size: clamp(0.78rem, 2vw, 0.82rem);
   color: #cbd5e1;
   text-decoration: none;
   border-bottom: 1px solid transparent;
