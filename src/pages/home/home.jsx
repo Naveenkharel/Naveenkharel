@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { FiDownload, FiGithub, FiLinkedin, FiMail, FiMapPin } from 'react-icons/fi';
 import homepageImage from '../../assets/image.png';
 import '../../home.css';
-
+import resumePdf from '../../assets/Naveen_Kharel_CV.pdf';
 const slideInLeft = {
   hidden: { x: -40, opacity: 0 },
   visible: { x: 0, opacity: 1, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
@@ -133,14 +133,14 @@ const Home = () => {
     };
   }, []);
 
-  const handleDownloadResume = () => {
-    const link = document.createElement('a');
-    link.href = '/Naveen_Sharma_Kharel_Resume.pdf'; 
-    link.download = 'Naveen_Sharma_Kharel_Resume.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
+ const handleDownloadResume = () => {
+  const link = document.createElement('a');
+  link.href = resumePdf;
+  link.download = 'Naveen_Kharel_CV.pdf';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+};
 
   return (
     <motion.div

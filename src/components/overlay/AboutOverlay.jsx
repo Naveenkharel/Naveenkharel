@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import profileImg from '../../assets/profile.jpg';
+import profileImg from '../../assets/profile.webp';
 import { useOverlayLock } from '../../hooks/useOverlayLock';
 import './AboutOverlay.css';
 
