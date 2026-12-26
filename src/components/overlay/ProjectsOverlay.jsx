@@ -6,51 +6,87 @@ import './ProjectsOverlay.css';
 
 const projects = [
   {
-    title: 'Dynamic Bandwidth Allocation',
-    description: 'A Linux environment-based access point system that intelligently allocates bandwidth according to user demand, ensuring fairness across the network. It uses Scapy for packet sniffing, Flask for the dashboard, and machine learning to optimize satisfaction rates.',
-    tech: ['Python', 'Flask', 'Scapy', 'Machine Learning', 'Linux'],
+    title: 'Dynamic Bandwidth Allocation in Shared Networks',
+    role: 'Team of 4 · Led algorithm design',
+    description: 'Linux access-point system that classifies per-device traffic and allocates downlink and uplink bandwidth by demand, then enforces those limits at the kernel.',
+    outcomes: [
+      'Five-device evaluation: 0.92 average satisfaction with the system versus 0.82 without it.',
+      'Enforced per-device limits with Linux tc (HTB, FQ-CoDel); Flask dashboard compares demand, allocated and enforced bandwidth.',
+      'Trained per-device Random Forest classifiers with SMOTE to predict idle, low, medium and high demand.',
+    ],
+    tech: ['Python', 'Scapy', 'Linux tc', 'Flask', 'scikit-learn'],
     github: 'https://github.com/Naveenkharel/dynamic-allocation',
     live: null,
   },
   {
-    title: 'SHIELD: MARL DDoS Detection',
-    description: 'A Multi-Agent Reinforcement Learning (MARL) based DDoS attack detection and prevention system. Simulated in NS-3 to test the effectiveness of the defense mechanisms against complex network attacks.',
-    tech: ['Python', 'NS-3', 'MARL', 'Cybersecurity'],
+    title: 'SHIELD: Multi-Agent RL DDoS Defence',
+    role: 'Team of 4 · ns-3 simulation and QMIX defence',
+    description: 'Decentralised, label-free DDoS detection and mitigation system with reinforcement-learning router agents trained and evaluated in ns-3.',
+    outcomes: [
+      'Only 16% of attack traffic reached the victim (91% with no defence), with 1.9% false positives and 94.6% legitimate traffic preserved.',
+      '14 QMIX router agents learn defence policies without attack labels; SHAP explains individual router decisions.',
+      'Live Flask dashboard runs undefended and protected topologies side by side with 100 ms telemetry.',
+    ],
+    tech: ['Python', 'PyTorch', 'ns-3', 'QMIX', 'SHAP', 'Flask'],
     github: 'https://github.com/Naveenkharel/SHIELD',
     live: null,
   },
   {
-    title: 'Vending Machine (Seed Dispenser)',
-    description: 'An embedded system and web interface for a smart seed dispenser. Utilizes a Mega 2560 board for hardware control, integrated with a React frontend and backend for seamless inventory and transaction management.',
-    tech: ['React', 'Embedded Systems', 'Arduino Mega', 'Node.js'],
+    title: 'Smart Seed Vending Machine',
+    role: 'Built React frontend, Node.js/Firebase backend and Arduino firmware',
+    description: 'Smart seed dispenser and ordering platform that lets farmers reserve and pay for seeds without repeated trips to government offices.',
+    outcomes: [
+      'Won an NPR 100,000 grant — the only funded project in the department.',
+      'Implemented real-time Firebase inventory sync, order handling and eSewa payment integration.',
+      'Connected Arduino Mega 2560 + ESP8266 hardware by mirroring Firebase RTDB writes into Firestore for the web app.',
+    ],
+    tech: ['React', 'Node.js', 'Firebase', 'Arduino Mega 2560', 'ESP8266', 'eSewa'],
     github: 'https://github.com/Naveenkharel/vending-software',
     live: 'https://vending-machine-jdgm.onrender.com/',
   },
   {
-    title: 'NSL: Hand Sign Recognition',
-    description: 'A custom machine learning model trained on a self-prepared dataset to recognize specific hand signs (currently focusing on "k", "kha", and "yes/no"). Demonstrates end-to-end dataset creation and model training.',
-    tech: ['Python', 'Machine Learning', 'Computer Vision'],
+    title: 'NSL: Nepali Sign Language Recognition',
+    role: 'Individual project · Dataset, ML pipeline and real-time app',
+    description: 'Real-time webcam recognizer for Nepali Sign Language that uses hand and face landmarks to classify characters and gestures.',
+    outcomes: [
+      'Collected and labelled the entire dataset from scratch for क, ख and yes/no gestures.',
+      'MediaPipe Hands and Face Mesh landmarks feed scikit-learn classifiers for live frame-by-frame inference.',
+      'Packaged trained models, scalers and label encoders into a webcam application.',
+    ],
+    tech: ['Python', 'OpenCV', 'MediaPipe', 'scikit-learn'],
     github: 'https://github.com/Naveenkharel/NSL',
     live: null,
   },
   {
     title: 'Mini Ray Tracing Engine',
-    description: 'A lightweight 3D rendering engine built from scratch in C++. It uses ray tracing algorithms to generate realistic lighting, shadows, and reflections, demonstrating core computer graphics principles.',
-    tech: ['C++', 'Computer Graphics', 'Algorithms'],
+    role: 'Individual project · C++ rendering engine from scratch',
+    description: 'Path-tracing renderer written from scratch in C++ with no graphics libraries, tracing rays against spheres to produce images.',
+    outcomes: [
+      'Renders a 600×400 image at 200 samples per pixel with recursion depth up to 100.',
+      'Implemented ray–sphere intersection, diffuse scattering and a reusable vec3 / ray / hittable architecture.',
+      'Structured as modular headers in an Xcode project.',
+    ],
+    tech: ['C++', 'Path Tracing', 'Computer Graphics', 'Xcode'],
     github: 'https://github.com/Naveenkharel/MiniRayTracingEngine',
     live: null,
   },
   {
-    title: 'Flask MySQL CI/CD Pipeline',
-    description: 'A backend project demonstrating a complete CI/CD pipeline for a Flask application integrated with a MySQL database. Features automated testing and deployment workflows.',
-    tech: ['Python', 'Flask', 'MySQL', 'CI/CD'],
+    title: 'Flask & MySQL CI/CD Pipeline',
+    role: 'Individual project · App, containers and deployment pipeline',
+    description: 'Containerized Flask + MySQL application with an automated, health-gated CI/CD pipeline that publishes to GHCR and deploys to AWS EC2.',
+    outcomes: [
+      'GitHub Actions brings up Docker Compose, polls /health until the stack is ready, then tears it down.',
+      'Publishes versioned images to GHCR and deploys to AWS EC2 from a self-hosted runner.',
+      'Added database connection retries and container health checks for reliable deployments.',
+    ],
+    tech: ['Flask', 'MySQL', 'Docker Compose', 'GitHub Actions', 'GHCR', 'AWS EC2'],
     github: 'https://github.com/Naveenkharel/flask-mysql-cicd-pipeline',
     live: null,
-  }
+  },
 ];
 
 const ProjectsOverlay = ({ isOpen, onClose }) => {
-  useOverlayLock(isOpen);
+  const dialogRef = useOverlayLock(isOpen, onClose);
 
   return (
     <AnimatePresence>
@@ -63,6 +99,11 @@ const ProjectsOverlay = ({ isOpen, onClose }) => {
           onClick={onClose}
         >
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="projects-title"
+            tabIndex={-1}
             className="overlay-box projects-overlay-box"
             initial={{ y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -70,24 +111,38 @@ const ProjectsOverlay = ({ isOpen, onClose }) => {
             transition={{ duration: 0.4 }}
             onClick={(e) => e.stopPropagation()}
           >
-            <button className="overlay-close-button" onClick={onClose}>×</button>
-            <h2 className="overlay-title">My Projects</h2>
+            <button
+              type="button"
+              className="overlay-close-button"
+              onClick={onClose}
+              aria-label="Close Projects dialog"
+            >
+              ×
+            </button>
+            <h2 id="projects-title" className="overlay-title">My Projects</h2>
 
             <div className="projects-scroll-container">
               <div className="projects-grid">
-                {projects.map((project, index) => (
-                  <motion.div
-                    key={index}
+                {projects.map((project) => (
+                  <motion.article
+                    key={project.title}
                     className="project-card"
-                    whileHover={{ y: -5, scale: 1.02 }}
+                    whileHover={{ y: -4, scale: 1.01 }}
                     transition={{ duration: 0.2 }}
                   >
                     <h3 className="project-title">{project.title}</h3>
+                    <p className="project-role">{project.role}</p>
                     <p className="project-description">{project.description}</p>
 
+                    <ul className="project-outcomes">
+                      {project.outcomes.map((outcome) => (
+                        <li key={outcome}>{outcome}</li>
+                      ))}
+                    </ul>
+
                     <div className="project-tech">
-                      {project.tech.map((t, i) => (
-                        <span key={i} className="tech-tag">{t}</span>
+                      {project.tech.map((t) => (
+                        <span key={t} className="tech-tag">{t}</span>
                       ))}
                     </div>
 
@@ -103,7 +158,7 @@ const ProjectsOverlay = ({ isOpen, onClose }) => {
                         </a>
                       )}
                     </div>
-                  </motion.div>
+                  </motion.article>
                 ))}
               </div>
             </div>

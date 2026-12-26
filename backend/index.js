@@ -64,10 +64,20 @@ app.post('/api/contact', async (req, res) => {
   }
 });
 
-// Serve React frontend
+// Serve React frontend. Vite emits content-hashed filenames under /assets,
+// so those can be cached immutably; index.html must always be revalidated.
 const distPath = path.join(__dirname, '../dist');
 
-app.use(express.static(distPath));
+app.use(express.static(distPath, {
+  setHeaders: (res, filePath) => {
+    const assetsDir = `${path.sep}assets${path.sep}`;
+    if (filePath.includes(assetsDir)) {
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    } else if (filePath.endsWith('.html')) {
+      res.setHeader('Cache-Control', 'no-cache');
+    }
+  },
+}));
 
 // React Router fallback
 app.use((req, res, next) => {

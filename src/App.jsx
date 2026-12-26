@@ -1,4 +1,5 @@
 import React from 'react';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import AppRoutes from './routes/AppRoutes';
 import ContactOverlay from './components/overlay/ContactOverlay';
@@ -15,23 +16,25 @@ function App() {
   const close = () => setActiveOverlay(null);
 
   return (
-    <div className="app-container">
-      <div className="navbar-glass-container">
-        <Navbar
-          onContactClick={() => setActiveOverlay('contact')}
-          onSkillsClick={() => setActiveOverlay('skills')}
-          onAboutClick={() => setActiveOverlay('about')}
-          onProjectsClick={() => setActiveOverlay('projects')}
-        />
+    <MotionConfig reducedMotion="user">
+      <div className="app-container">
+        <div className="navbar-glass-container">
+          <Navbar
+            onContactClick={() => setActiveOverlay('contact')}
+            onSkillsClick={() => setActiveOverlay('skills')}
+            onAboutClick={() => setActiveOverlay('about')}
+            onProjectsClick={() => setActiveOverlay('projects')}
+          />
+        </div>
+
+        <AppRoutes />
+
+        <ContactOverlay  isOpen={activeOverlay === 'contact'}  onClose={close} />
+        <AboutOverlay    isOpen={activeOverlay === 'about'}    onClose={close} />
+        <SkillsOverlay   isOpen={activeOverlay === 'skills'}   onClose={close} />
+        <ProjectsOverlay isOpen={activeOverlay === 'projects'} onClose={close} />
       </div>
-
-      <AppRoutes />
-
-      <ContactOverlay  isOpen={activeOverlay === 'contact'}  onClose={close} />
-      <AboutOverlay    isOpen={activeOverlay === 'about'}    onClose={close} />
-      <SkillsOverlay   isOpen={activeOverlay === 'skills'}   onClose={close} />
-      <ProjectsOverlay isOpen={activeOverlay === 'projects'} onClose={close} />
-    </div>
+    </MotionConfig>
   );
 }
 

@@ -3,8 +3,9 @@ import Typewriter from 'typewriter-effect';
 import { motion } from 'framer-motion';
 import { FiDownload, FiGithub, FiLinkedin, FiMail, FiMapPin } from 'react-icons/fi';
 import homepageImage from '../../assets/image.png';
-import '../../home.css';
+import aboutAvatar from '../../assets/profile.webp';
 import resumePdf from '../../assets/Naveen_Kharel_CV.pdf';
+import '../../home.css';
 const slideInLeft = {
   hidden: { x: -40, opacity: 0 },
   visible: { x: 0, opacity: 1, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
@@ -24,6 +25,12 @@ const Home = () => {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     let animationFrameId;
+
+    // Preload the About avatar so it is decoded before the overlay opens.
+    const avatarPreload = new Image();
+    avatarPreload.src = aboutAvatar;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
@@ -71,22 +78,18 @@ const Home = () => {
       mouse.y = null;
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseleave', handleMouseLeave);
-
     const handleResize = () => {
       if (!canvas) return;
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
     };
-    window.addEventListener('resize', handleResize);
 
-    const animate = () => {
+    const drawFrame = (advance = true) => {
       ctx.clearRect(0, 0, width, height);
 
       // Draw faint connections
       for (let i = 0; i < particles.length; i++) {
-        particles[i].update();
+        if (advance) particles[i].update();
         particles[i].draw();
 
         for (let j = i + 1; j < particles.length; j++) {
@@ -119,7 +122,27 @@ const Home = () => {
           }
         }
       }
+    };
 
+    // Respect prefers-reduced-motion: paint one static frame, no rAF loop or pointer listeners.
+    if (reduceMotion) {
+      drawFrame(false);
+      const handleReducedResize = () => {
+        handleResize();
+        drawFrame(false);
+      };
+      window.addEventListener('resize', handleReducedResize);
+      return () => {
+        window.removeEventListener('resize', handleReducedResize);
+      };
+    }
+
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('resize', handleResize);
+
+    const animate = () => {
+      drawFrame(true);
       animationFrameId = requestAnimationFrame(animate);
     };
 

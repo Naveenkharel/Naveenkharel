@@ -273,3 +273,20 @@
   .hero-footer { bottom: 24px; flex-direction: column; align-items: flex-start; gap: 10px; }
   .scroll-hint { display: none; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot,
+  .Typewriter__cursor,
+  .mouse-wheel {
+    animation: none;
+  }
+
+  .btn-download-resume,
+  .social-icon-link {
+    transition: none;
+  }
+
+  .btn-download-resume:hover {
+    transform: none;
+  }
+}

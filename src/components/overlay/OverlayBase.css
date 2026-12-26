@@ -22,6 +22,12 @@
   pointer-events: auto;
 }
 
+/* Dialog containers receive programmatic focus when opened; hide the ring on the container only. */
+.overlay-backdrop [role="dialog"]:focus,
+.overlay-backdrop [role="dialog"]:focus-visible {
+  outline: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .overlay-backdrop {
     backdrop-filter: none;
